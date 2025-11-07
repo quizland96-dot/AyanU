@@ -1,0 +1,21 @@
+{
+  "name": "AyanFX Bot",
+  "short_name": "AyanFX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071016",
+  "theme_color": "#0abf7a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "description": "AyanFX Bot \u2014 Forex analysis PWA with real-time charts and alerts."
+}

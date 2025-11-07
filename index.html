@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>AyanFX Bot</title>
+  <meta name="description" content="AyanFX Bot — Forex analysis PWA" />
+  <meta name="theme-color" content="#0abf7a" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@3.3.0/dist/chartjs-chart-financial.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="logo">
+      <div class="icon"></div>
+      <div class="title">AyanFX Bot</div>
+    </div>
+    <div class="loader"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">AyanFX Bot</div>
+      <button id="settingsBtn" class="icon-btn">⚙️</button>
+    </header>
+
+    <main>
+      <section class="controls card">
+        <div class="row">
+          <label>Pair<input id="pair" value="EURUSD" /></label>
+          <label>Timeframe
+            <select id="timeframe">
+              <option value="1m">1m</option>
+              <option value="5m">5m</option>
+              <option value="15m">15m</option>
+              <option value="30m">30m</option>
+              <option value="1h" selected>1h</option>
+              <option value="4h">4h</option>
+              <option value="1d">1d</option>
+            </select>
+          </label>
+          <label>Lookback<input id="lookback" type="number" value="200" min="50" max="2000" /></label>
+          <button id="analyzeBtn" class="primary">Analyze</button>
+        </div>
+      </section>
+
+      <section id="result" class="card hidden">
+        <div class="signal-row">
+          <div>
+            <h2 id="signalLabel">—</h2>
+            <div id="confidence">Confidence: —</div>
+          </div>
+          <div class="levels">
+            <div>Entry: <span id="entry">—</span></div>
+            <div>Stop: <span id="stop">—</span></div>
+            <div>TP: <span id="tp">—</span></div>
+          </div>
+        </div>
+
+        <div id="indicators" class="indicators"></div>
+
+        <div class="chart-wrap card">
+          <canvas id="priceChart" height="320"></canvas>
+        </div>
+
+        <details>
+          <summary>Explanation</summary>
+          <pre id="explanation" class="explanation"></pre>
+        </details>
+      </section>
+    </main>
+
+    <dialog id="settingsDialog">
+      <form method="dialog" class="dialog-form">
+        <h3>Settings</h3>
+        <label>Backend API base<input id="apiBase" placeholder="https://ayanfx-backend.onrender.com" /></label>
+        <label>user_id<input id="userId" placeholder="user1" /></label>
+        <label>VAPID public key (base64url)<input id="vapidPublic" placeholder="VAPID public key" /></label>
+        <div class="row">
+          <button id="saveSettings" class="primary">Save</button>
+          <button id="cancelSettings">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="footer">Not financial advice. Use risk management.</footer>
+  </div>
+</body>
+</html>
